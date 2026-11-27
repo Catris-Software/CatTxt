@@ -1,8 +1,8 @@
 name: Build Flet App
 
 on:
-  push:
-  pull_request:
+  release:
+    types: [published]
   workflow_dispatch:
 
 jobs:
