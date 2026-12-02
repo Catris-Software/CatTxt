@@ -5,11 +5,11 @@ from flet import BorderSide, OutlineInputBorder
 def main(page: ft.Page):
 
     def update_preview(e):
-        md.value = selected_file_content.value
+        md.value = text_field.value
         page.update()
 
     selected_file_name = ft.Text("No file selected")
-    selected_file_content = ft.TextField(
+    text_field = ft.TextField(
         label="Selected file content",
         multiline=True,
         autocorrect=True,
@@ -18,7 +18,7 @@ def main(page: ft.Page):
         on_change=update_preview
     )
     md = ft.Markdown(
-        value=selected_file_content.value,
+        value=text_field.value,
         selectable=True,
         extension_set="gitHubWeb",  
         on_tap_link=lambda e: page.launch_url(e.data),
@@ -35,12 +35,12 @@ def main(page: ft.Page):
         )
         if not files:
             selected_file_name.value = "Selection cancelled"
-            selected_file_content.value = ""
+            text_field.value = ""
             return
 
         selected = files[0]
         selected_file_name.value = f"Selected: {selected.name} ({selected.size} bytes)"
-        selected_file_content.value = (
+        text_field.value = (
             selected.bytes.decode("utf-8", errors="replace") if selected.bytes else ""
         )
         save_status.value = ""
@@ -51,7 +51,7 @@ def main(page: ft.Page):
             file_name=file_name,
             file_type=ft.FilePickerFileType.CUSTOM,
             allowed_extensions=["txt"],
-            src_bytes=selected_file_content.value.encode("utf-8"),
+            src_bytes=text_field.value.encode("utf-8"),
         )
         if page.web:
             save_status.value = f"Downloaded as {file_name}"
@@ -76,7 +76,7 @@ def main(page: ft.Page):
     page.add(
         ft.Row(
             controls=[
-                selected_file_content,
+                text_field,
                 save_status,
                 ft.Container(
                     ft.Column(
